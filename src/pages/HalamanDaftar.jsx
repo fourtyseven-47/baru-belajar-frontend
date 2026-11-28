@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 
 import Kartu from "../components/kartu.jsx";
 import TombolFilter from "../components/tombolFilter.jsx";
-import FormTambah from "../components/formTambah.jsx";
 import { ALAMAT_API } from "../alamat.js";
 
 function HalamanDaftar() {
@@ -12,7 +11,7 @@ function HalamanDaftar() {
   const [kategori, setKategori] = useState("Semua");
   const [kataKunci, setKataKunci] = useState("");
 
-  // Mengambil data dari server ketika halaman daftar pertama kali dibuka.
+  // Mengambil data manga dari server.
   useEffect(() => {
     async function ambilData() {
       try {
@@ -35,80 +34,26 @@ function HalamanDaftar() {
     ambilData();
   }, []);
 
-  // Menambahkan manga baru ke server.
-  async function tambahItem(itemBaru) {
-    try {
-      const respon = await fetch(ALAMAT_API, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(itemBaru),
-      });
-
-      if (!respon.ok) {
-        throw new Error("Gagal menambahkan manga");
-      }
-
-      const itemTersimpan = await respon.json();
-
-      setDaftarItem((daftarSebelumnya) => [
-        ...daftarSebelumnya,
-        itemTersimpan,
-      ]);
-
-      alert("Manga berhasil ditambahkan!");
-      return true;
-    } catch (error) {
-      console.error(error);
-      alert("Gagal menambahkan manga!");
-      return false;
-    }
-  }
-
-  // Menghapus manga berdasarkan ID dari server.
-  async function hapusItem(item) {
-    const konfirmasi = window.confirm(
-      `Apakah kamu yakin ingin menghapus manga "${item.nama}"?`
-    );
-
-    if (!konfirmasi) return;
-
-    try {
-      const respon = await fetch(`${ALAMAT_API}/${item.id}`, {
-        method: "DELETE",
-      });
-
-      if (!respon.ok) {
-        throw new Error("Gagal menghapus manga");
-      }
-
-      setDaftarItem((daftarSebelumnya) =>
-        daftarSebelumnya.filter((data) => data.id !== item.id)
-      );
-
-      alert("Manga berhasil dihapus!");
-    } catch (error) {
-      console.error(error);
-      alert("Gagal menghapus manga!");
-    }
-  }
-
-  // Kategori diambil secara otomatis dari data manga.
+  // Mengambil kategori secara otomatis dari data manga.
   const daftarKategori = [
     "Semua",
     ...new Set(daftarItem.map((item) => item.kategori)),
   ];
 
+  // Filter berdasarkan kategori.
   const hasilFilterKategori =
     kategori === "Semua"
       ? daftarItem
-      : daftarItem.filter((item) => item.kategori === kategori);
+      : daftarItem.filter(
+          (item) => item.kategori === kategori
+        );
 
+  // Filter berdasarkan pencarian nama manga.
   const daftarTampil = hasilFilterKategori.filter((item) =>
     item.nama.toLowerCase().includes(kataKunci.toLowerCase())
   );
 
+  // Menampilkan jumlah manga.
   const teksJumlah =
     status === "berhasil" ? (
       <p className="text-slate-600 mb-5">
@@ -124,6 +69,7 @@ function HalamanDaftar() {
       </p>
     ) : null;
 
+  // Menentukan tampilan berdasarkan status.
   let isi;
 
   if (status === "memuat") {
@@ -151,7 +97,6 @@ function HalamanDaftar() {
           <Kartu
             key={item.id}
             item={item}
-            onHapus={() => hapusItem(item)}
           />
         ))}
       </div>
@@ -170,19 +115,14 @@ function HalamanDaftar() {
         </p>
       </div>
 
-      <FormTambah
-        onTambah={tambahItem}
-        daftarKategori={daftarKategori.filter(
-          (item) => item !== "Semua"
-        )}
-      />
-
-      {/* Pencarian manga berdasarkan nama. */}
+      {/* Pencarian manga. */}
       <div className="mb-6">
         <input
           type="text"
           value={kataKunci}
-          onChange={(event) => setKataKunci(event.target.value)}
+          onChange={(event) =>
+            setKataKunci(event.target.value)
+          }
           placeholder="Cari manga..."
           className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />

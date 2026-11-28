@@ -1,13 +1,23 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 // Membuat Context untuk menyimpan data favorit.
 const FavoritContext = createContext(null);
 
 // Provider menyediakan data favorit untuk seluruh aplikasi.
 export function FavoritProvider({ children }) {
-  const [daftarFavorit, setDaftarFavorit] = useState([]);
+  // Membaca data favorit dari localStorage.
+  const [daftarFavorit, setDaftarFavorit] = useState(() => {
+    const dataTersimpan = localStorage.getItem("favorit");
 
-  // Menambahkan atau menghapus ID manga dari daftar favorit.
+    return dataTersimpan ? JSON.parse(dataTersimpan) : [];
+  });
+
+  // Menyimpan perubahan daftar favorit ke localStorage.
+  useEffect(() => {
+    localStorage.setItem("favorit", JSON.stringify(daftarFavorit));
+  }, [daftarFavorit]);
+
+  // Menambahkan atau menghapus ID manga dari favorit.
   function ubahFavorit(id) {
     if (daftarFavorit.includes(id)) {
       setDaftarFavorit(
@@ -18,8 +28,21 @@ export function FavoritProvider({ children }) {
     }
   }
 
+  // Menghapus ID manga dari favorit secara langsung.
+  function hapusFavorit(id) {
+    setDaftarFavorit((daftarSebelumnya) =>
+      daftarSebelumnya.filter((itemId) => itemId !== id)
+    );
+  }
+
   return (
-    <FavoritContext value={{ daftarFavorit, ubahFavorit }}>
+    <FavoritContext
+      value={{
+        daftarFavorit,
+        ubahFavorit,
+        hapusFavorit,
+      }}
+    >
       {children}
     </FavoritContext>
   );

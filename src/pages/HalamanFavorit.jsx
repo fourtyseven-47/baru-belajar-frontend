@@ -22,7 +22,7 @@ function HalamanFavorit() {
 
         const data = await respon.json();
         setDaftarManga(data);
-      } catch (error) {
+      } catch {
         setError(
           "Tidak dapat terhubung ke server. Pastikan JSON Server berjalan."
         );
@@ -88,7 +88,7 @@ function HalamanFavorit() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {mangaFavorit.map((item) => (
             <div key={item.id} className="relative">
-              <Kartu item={item} onHapus={() => {}} />
+              <Kartu item={item} />
 
               <button
                 onClick={() => ubahFavorit(item.id)}
