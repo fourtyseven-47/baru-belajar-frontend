@@ -4,15 +4,18 @@ import { BrowserRouter } from "react-router";
 
 import App from "./App.jsx";
 import { FavoritProvider } from "./FavoritContext.jsx";
+import { AuthProvider } from "./AuthContext.jsx";
 
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <FavoritProvider>
-        <App />
-      </FavoritProvider>
+      <AuthProvider>
+        <FavoritProvider>
+          <App />
+        </FavoritProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>
 );

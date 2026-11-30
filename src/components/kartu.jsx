@@ -34,12 +34,14 @@ function Kartu({ item, onHapus }) {
         {item.deskripsi || "Belum ada deskripsi untuk manga ini."}
       </p>
 
-      <button
-        onClick={() => onHapus(item.id)}
-        className="mt-4 bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition"
-      >
-        Hapus
-      </button>
+      {onHapus && (
+        <button
+          onClick={() => onHapus(item.id)}
+          className="mt-4 bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition"
+        >
+          Hapus
+        </button>
+      )}
     </div>
   );
 }

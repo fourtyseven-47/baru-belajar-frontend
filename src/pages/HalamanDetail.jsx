@@ -33,7 +33,7 @@ function HalamanDetail() {
 
         const data = await respon.json();
         setItem(data);
-      } catch (error) {
+      } catch {
         setError("Tidak dapat terhubung ke server. Pastikan JSON Server berjalan.");
       } finally {
         setLoading(false);

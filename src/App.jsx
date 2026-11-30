@@ -1,30 +1,48 @@
 import { Routes, Route } from "react-router";
 
 import Navbar from "./components/navbar.jsx";
+
 import HalamanDaftar from "./pages/HalamanDaftar.jsx";
 import HalamanDetail from "./pages/HalamanDetail.jsx";
 import HalamanFavorit from "./pages/HalamanFavorit.jsx";
 import HalamanTidakDitemukan from "./pages/HalamanTidakDitemukan.jsx";
 
+import HalamanMasuk from "./pages/HalamanMasuk.jsx";
+import HalamanRegister from "./pages/HalamanRegister.jsx";
+import HalamanAdmin from "./pages/HalamanAdmin.jsx";
+
+import RuteTerlindungi from "./components/RuteTerlindungi.jsx";
+
 function App() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* Navbar berada di luar Routes agar selalu tampil di setiap halaman. */}
+
       <Navbar />
 
       <div className="flex-grow">
         <Routes>
-          {/* Halaman utama berisi seluruh daftar manga. */}
+
+          {/* Halaman utama */}
           <Route path="/" element={<HalamanDaftar />} />
 
-          {/* Parameter id digunakan untuk mengambil detail manga tertentu. */}
+          {/* Halaman detail manga */}
           <Route path="/manga/:id" element={<HalamanDetail />} />
 
-          {/* Halaman khusus untuk manga favorit. */}
+          {/* Halaman favorit */}
           <Route path="/favorit" element={<HalamanFavorit />} />
 
-          {/* Semua alamat yang tidak cocok akan diarahkan ke halaman 404. */}
+          {/* Halaman autentikasi */}
+          <Route path="/masuk" element={<HalamanMasuk />} />
+          <Route path="/daftar" element={<HalamanRegister />} />
+
+          {/* Halaman Admin yang dilindungi */}
+          <Route element={<RuteTerlindungi />}>
+            <Route path="/admin" element={<HalamanAdmin />} />
+          </Route>
+
+          {/* Halaman tidak ditemukan */}
           <Route path="*" element={<HalamanTidakDitemukan />} />
+
         </Routes>
       </div>
 
@@ -33,6 +51,7 @@ function App() {
           © 2026 Manga Library. Dibuat untuk Tugas Frontend.
         </p>
       </footer>
+
     </div>
   );
 }

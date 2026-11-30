@@ -60,5 +60,17 @@
       "halaman": 296,
       "tersedia": true
     }
+  ],
+  "users": [
+    {
+      "email": "blablabla@gmail.com",
+      "password": "$2a$10$2sv6Ddo93ggrlymYZ.IG6eoZYLxL5rAA29ApyIxGXqCAYD3ZU0SxS",
+      "id": 1
+    },
+    {
+      "email": "apalah@yahoo.com",
+      "password": "$2a$10$3R6suovdrnCU62BbW7sF5efvpPgBLD4OoOQ1NUhrKMafWUnt1Yb4W",
+      "id": 2
+    }
   ]
 }
